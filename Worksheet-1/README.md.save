@@ -1,0 +1,18 @@
+Task 1-Assembelly Planning
+
+Adding the Two Intergers.
+
+Purpose of this Task:
+The Main purpose of this is to perform a basic addition operation in assembly language. It takes two integers stored in memory, adds them together and displays the answer using the supplied print_int function.
+
+What Actualy Happens:
+the Program has two values that are stored in the data section. These 2 numbers are 10 and 20 The first number is put into the EAX register.  This is used to hold the result of the calculation. The istructions after it allow there to be a second number
+
+Once the calculation is complete, print_int will show the number and print_nl will show  the output on a new line. Lastly  the program will return a value of zero to show  that the process  has finished.
+
+Example of the Code Used: 
+mov eax, [num1]
+add eax, [num2]
+call print_int
+call print_nl
+
