@@ -18,3 +18,19 @@ call print_nl
 
 Code Results: ./task1
 
+
+
+
+
+
+Program 2: Subtracting Two Integers
+
+Purpose of this task
+
+What we did in  this program is that we had to  perform subtraction using assembly language. what it does is that it  subtracts one integer from another and displays the result.
+
+What actually happens
+
+The program stores the numbers  30 and 10 in the data section. The mov instruction loads the first number into the EAX register. The sub instruction subtracts the second number from the value in EAX.
+
+The print_int function displays the result, while print_nl moves the output to a new line. The program then returns zero to indicate that it has finished the process.
