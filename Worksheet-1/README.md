@@ -12,8 +12,11 @@ Once the calculation is complete, print_int will show the number and print_nl wi
 
 Example code used:
 mov eax, [num1]
+
 add eax, [num2]
+
 call print_int
+
 call print_nl
 
 Code Results: ./task1:
