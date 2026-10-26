@@ -10,3 +10,11 @@ the Program has two values that are stored in the data section. These 2 numbers 
 
 Once the calculation is complete, print_int will show the number and print_nl will show  the output on a new line. Lastly  the program will return  a value of zero to show  that the process  has finished.
 
+Example code used:
+mov eax, [num1]
+add eax, [num2]
+call print_int
+call print_nl
+
+Code Results: ./task1
+
