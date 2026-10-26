@@ -16,5 +16,7 @@ add eax, [num2]
 call print_int
 call print_nl
 
-Code Results: ./task1
+Code Results: ./task1:
+
+<img width="640" height="56" alt="Screenshot 2026-10-26 at 14 08 19" src="https://github.com/user-attachments/assets/2145e63c-adbd-4548-bc1f-d81b60f0dd23" />
 
