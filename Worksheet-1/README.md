@@ -54,3 +54,6 @@ Result of this code:
 Test result
 
 I ran the program using ./task1_2. The output was 20, which is the correct result of subtracting 10 from 30.
+
+<img width="661" height="54" alt="Screenshot 2026-10-29 at 14 37 11" src="https://github.com/user-attachments/assets/afb83c15-17ff-46fa-8c91-3cb6b1baaef6" />
+
