@@ -39,3 +39,18 @@ What actually happens
 The program stores the numbers  30 and 10 in the data section. The mov instruction loads the first number into the EAX register. The sub instruction subtracts the second number from the value in EAX.
 
 The print_int function displays the result, while print_nl moves the output to a new line. The program then returns zero to indicate that it has finished the process.
+
+
+Example of the Code:
+
+```asm
+mov eax, [num1]
+sub eax, [num2]
+call print_int
+call print_nl
+```
+Result of this code:
+
+Test result
+
+I ran the program using ./task1_2. The output was 20, which is the correct result of subtracting 10 from 30.
