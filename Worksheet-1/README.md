@@ -57,3 +57,16 @@ I ran the program using ./task1_2. The output was 20, which is the correct resul
 
 <img width="661" height="54" alt="Screenshot 2026-10-29 at 14 37 11" src="https://github.com/user-attachments/assets/afb83c15-17ff-46fa-8c91-3cb6b1baaef6" />
 
+
+## Task 3 — Makefile
+
+For this task, I created a Makefile in the root directory of my repository to automate the assembling and linking of the programs.
+
+The Makefile contains rules for building all five programs.
+
+- `make` builds all the programs.
+- `make clean` removes generated object files, executables and the build directory.
+
+I tested the Makefile by running `make clean` followed by `make`. All five programs compiled and linked successfully.
+
+I also tested Task2_3 using the range 50 to 70. The program correctly calculated the total as 1260.
