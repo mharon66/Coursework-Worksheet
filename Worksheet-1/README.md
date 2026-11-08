@@ -62,11 +62,11 @@ I ran the program using ./task1_2. The output was 20, which is the correct resul
 
 For this task, I created a Makefile in the root directory of my repository to automate the assembling and linking of the programs.
 
-The Makefile contains rules for building all five programs.
+The Makefile contains rules for building all five programs from Tasks 1 and 2. I also created a default `all` target, which allows all five programs to be built by running a single command.
 
-- `make` builds all the programs.
+- `make` builds all five programs.
 - `make clean` removes generated object files, executables and the build directory.
 
-I tested the Makefile by running `make clean` followed by `make`. All five programs compiled and linked successfully.
+I tested the Makefile by running `make clean`, followed by `make`. All five programs compiled and linked successfully.
 
-I also tested Task2_3 using the range 50 to 70. The program correctly calculated the total as 1260.
+I also tested `Task2_3` using the range 50 to 70. The program correctly calculated the total as 1260.
