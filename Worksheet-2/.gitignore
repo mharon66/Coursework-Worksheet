@@ -1,0 +1,9 @@
+# Compiled files
+*.o
+*.elf
+
+# Generated ISO images
+*.iso
+
+# QEMU testing logs
+logQ.txt
