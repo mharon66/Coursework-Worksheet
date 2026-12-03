@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-This project involves developing a small operating system (Tiny OS) from scratch, following *The Little Book of OS Development*.
+This project involves developing a small operating system (Tiny OS) from scratch, following The Little Book of OS Development.
 
 The project explores the boot process, assembly programming, communication between assembly and C, and the development of a framebuffer driver.
 
@@ -36,7 +36,7 @@ Worksheet-2/
 
 ### 3.1 Objective
 
-Create a basic bootable kernel that can be loaded by GRUB and execute an assembly instruction that places the value `0xCAFEBABE` into the EAX register.
+I Created a basic bootable kernel that can be loaded by GRUB and execute an assembly instruction that places the value `0xCAFEBABE` into the EAX register.
 
 ### 3.2 Implementation
 
@@ -50,7 +50,7 @@ The header contains three values:
 - `FLAGS`: Specifies the required Multiboot flags.
 - `CHECKSUM`: Helps validate the header.
 
-The following instruction was used:
+These where the Instructions that i Used:
 
 ```asm
 mov eax, 0xCAFEBABE
@@ -222,7 +222,8 @@ The expected results for the current test inputs are:
 | `multiply_two` | 4, 5 | 20 |
 | `larger_of_two` | 7, 9 | 9 |
 
-**Testing status:** he kernel was successfully built and executed in QEMU. GDB was used to verify that the three functions produced the expected results: 6, 20 and 9.
+**Testing status:** 
+He kernel was successfully built and executed in QEMU. GDB was used to verify that the three functions produced the expected results: 6, 20 and 9.
 
 ### 4.5 Screenshot Evidence
 
@@ -255,11 +256,62 @@ Develop a framebuffer driver that allows the operating system to display text.
 
 ### 5.2 Implementation
 
-To be completed.
+I created the framebuffer driver using C and assembly. All the driver files were placed inside the drivers folder.
+The driver contains four files:
+
+framebuffer.c – Contains the main code that controls what appears on the screen.
+
+framebuffer.h – Contains the list of framebuffer functions.
+
+io.asm – Contains assembly code used to send data to hardware ports.
+
+io.h – Allows the C code to use the assembly function.
+
+The driver uses memory address 0xB8000 to display text on the screen. The screen has 80 columns and 25 rows. Each character uses two bytes. One stores the character, and the other stores its text and background colours.
+
+I used volatile when accessing the framebuffer memory. This tells the compiler that these memory values are being used directly by the hardware and should not be removed during optimisation.
+
+I created the following functions:
+
+fb_move(x, y) – Moves the cursor to a chosen position on the screen.
+
+fb_write(str) – Displays text on the screen.
+
+fb_write_dec(number) – Converts a number into decimal form and displays it.
+
+fb_set_colour(fg, bg) – Changes the text and background colours.
+
+fb_clear() – Clears the screen.
+
+I also created an assembly function called outb(). This sends data to hardware ports. The framebuffer driver uses it to control the screen cursor through ports 0x3D4 and 0x3D5.
+
+I updated the Makefile so that it compiles the new driver files and includes them when building the operating system.
 
 ### 5.3 Testing
 
-To be completed.
+ tested the operating system by rebuilding it and running it in QEMU using Curses display mode.
+
+The operating system successfully displayed the results from the C functions created in Task 2:
+
+Sum of three numbers: 6
+
+Multiplication result: 20
+
+Larger number: 9
+
+I also tested the framebuffer functions and confirmed that:
+
+Text appeared correctly on the screen.
+
+Text colours could be changed.
+
+The cursor could be moved to a chosen position.
+
+The screen could be cleared.
+
+I also tested the QEMU Telnet monitor by connecting through port 45490. I used the info registers command, which successfully displayed information about the virtual CPU registers.
+
+The tests showed that the framebuffer driver was working correctly.
 
 ### 5.4 Screenshot Evidence
 
