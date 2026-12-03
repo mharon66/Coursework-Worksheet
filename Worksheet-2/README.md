@@ -238,8 +238,11 @@ The expected results for the current test inputs are:
 
 **Figure 5 – Successful compilation and testing of Task 2**
 
-<img width="325" height="141" alt="Task 2 Screenshot 4" src="https://github.com/user-attachments/assets/e6ecd1ee-8d09-406d-80c4-775cd94f71fd" />
 
+<img width="1062" height="206" alt="Task 2 Screenshot 3" src="https://github.com/user-attachments/assets/6cc3ca58-4393-4976-94d2-c50efd113db8" />
+
+
+<img width="325" height="141" alt="Task 2 Screenshot 4" src="https://github.com/user-attachments/assets/e6ecd1ee-8d09-406d-80c4-775cd94f71fd" />
 
 
 ---
