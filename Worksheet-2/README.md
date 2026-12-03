@@ -265,11 +265,15 @@ To be completed.
 
 **Figure 6 – Framebuffer driver implementation**
 
-[INSERT SCREENSHOT HERE]
+<img width="587" height="766" alt="Task 3 sc" src="https://github.com/user-attachments/assets/520b59b2-3da6-4b84-b1ae-a502b6475b58" />
+
+<img width="568" height="750" alt="Task 3sc" src="https://github.com/user-attachments/assets/f75cc1b0-620d-4b69-be5d-85fdcdde8c9e" />
+
+<img width="372" height="221" alt="TASK 3" src="https://github.com/user-attachments/assets/62e5b523-b0a7-4b15-a949-2cacb1021d2e" />
 
 **Figure 7 – Kernel displaying text in QEMU**
 
-[INSERT SCREENSHOT HERE]
+<img width="1470" height="956" alt="Screenshot 2026-12-03 at 14 32 07" src="https://github.com/user-attachments/assets/84841fef-1f5d-47a3-8748-1cc687ebd405" />
 
 ---
 
