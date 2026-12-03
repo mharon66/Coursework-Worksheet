@@ -228,15 +228,18 @@ The expected results for the current test inputs are:
 
 **Figure 3 – Assembly stack setup and call to kmain**
 
-[INSERT SCREENSHOT HERE]
+<img width="529" height="671" alt="Task 2 Screenshot 1" src="https://github.com/user-attachments/assets/b134d2c8-cce4-4747-85b0-05823bd469ca" />
+
 
 **Figure 4 – C functions implemented in kmain.c**
 
-[INSERT SCREENSHOT HERE]
+<img width="466" height="629" alt="Task 2 Screenshot 2" src="https://github.com/user-attachments/assets/4f528729-b195-4fc9-8ad1-36b69f63ff20" />
+
 
 **Figure 5 – Successful compilation and testing of Task 2**
 
-[INSERT SCREENSHOT HERE]
+<img width="1062" height="206" alt="Task 2 Screenshot 3" src="https://github.com/user-attachments/assets/92e2dc8b-40f2-428f-866d-f42c3d5e2b3a" />
+
 
 ---
 
