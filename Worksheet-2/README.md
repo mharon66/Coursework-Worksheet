@@ -123,7 +123,7 @@ This confirmed that the kernel successfully executed the assembly instruction.
 
 **Figure 1 – GRUB recognising and loading the kernel**
 
-[INSERT SCREENSHOT HERE]
+<img width="1410" height="47" alt="task1_grub_multiboot" src="https://github.com/user-attachments/assets/4c3ebe2a-1e82-47da-8205-bf656cbcecae" />
 
 **Figure 2 – CPU register showing EAX = CAFEBABE**
 
