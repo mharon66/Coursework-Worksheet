@@ -1,1 +1,290 @@
+# Worksheet 2 Part 1 – Starting a Tiny OS
 
+## 1. Project Overview
+
+This project involves developing a small operating system (Tiny OS) from scratch, following *The Little Book of OS Development*.
+
+The project explores the boot process, assembly programming, communication between assembly and C, and the development of a framebuffer driver.
+
+The worksheet has three tasks:
+
+- **Task 1:** Creating a bootable kernel using a Multiboot header, GRUB and QEMU.
+- **Task 2:** Transferring control from assembly to C and implementing C functions.
+- **Task 3:** Developing a framebuffer driver to display text.
+
+## 2. Project Structure
+
+```text
+Worksheet-2/
+├── drivers/
+├── source/
+│   ├── loader.asm
+│   ├── link.ld
+│   └── kmain.c
+├── iso/
+│   └── boot/
+│       ├── kernel.elf
+│       └── grub/
+│           ├── menu.lst
+│           └── stage2_eltorito
+├── Makefile
+├── README.md
+└── .gitignore
+```
+
+## 3. Task 1 – Bootloader
+
+### 3.1 Objective
+
+Create a basic bootable kernel that can be loaded by GRUB and execute an assembly instruction that places the value `0xCAFEBABE` into the EAX register.
+
+### 3.2 Implementation
+
+The bootloader was written in NASM assembly in `source/loader.asm`.
+
+A Multiboot header was included so that GRUB could recognise the kernel as a valid Multiboot executable.
+
+The header contains three values:
+
+- `MAGIC_NUMBER`: Identifies the Multiboot header.
+- `FLAGS`: Specifies the required Multiboot flags.
+- `CHECKSUM`: Helps validate the header.
+
+The following instruction was used:
+
+```asm
+mov eax, 0xCAFEBABE
+```
+
+This places the hexadecimal value `0xCAFEBABE` into the EAX register.
+
+An infinite loop was then used to prevent the processor from continuing into unintended memory.
+
+### 3.3 Linker Script
+
+The file `source/link.ld` controls how the kernel is arranged in memory.
+
+The kernel entry point is specified using:
+
+```ld
+ENTRY(loader)
+```
+
+The kernel is loaded at:
+
+```ld
+. = 0x00100000;
+```
+
+This sets the starting memory address to 1 MB.
+
+The linker script also organises the kernel sections, including `.text`, `.rodata`, `.data` and `.bss`.
+
+### 3.4 GRUB Configuration
+
+The file `iso/boot/grub/menu.lst` configures GRUB to load the kernel:
+
+```text
+default=0
+timeout=0
+title os
+kernel /boot/kernel.elf
+```
+
+The GRUB Legacy stage 2 bootloader file was also placed inside `iso/boot/grub/`.
+
+### 3.5 Creating and Testing the ISO
+
+The ISO image was created using `genisoimage`.
+
+The kernel was tested using QEMU:
+
+```bash
+qemu-system-i386 -nographic -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
+```
+
+CPU register information was written to `logQ.txt`.
+
+The following command was used to inspect the EAX register:
+
+```bash
+grep -i "eax=" logQ.txt | tail
+```
+
+The output showed:
+
+```text
+EAX=cafebabe
+```
+
+This confirmed that the kernel successfully executed the assembly instruction.
+
+### 3.6 Screenshot Evidence
+
+**Figure 1 – GRUB recognising and loading the kernel**
+
+[INSERT SCREENSHOT HERE]
+
+**Figure 2 – CPU register showing EAX = CAFEBABE**
+
+[INSERT SCREENSHOT HERE]
+
+---
+
+## 4. Task 2 – Calling C from Assembly
+
+### 4.1 Objective
+
+Extend the kernel to allow assembly code to transfer control to C code and implement the required C functions.
+
+### 4.2 Assembly Stack Setup
+
+The assembly bootloader was extended in `source/loader.asm`.
+
+A 4 KB stack was reserved:
+
+```asm
+KERNEL_STACK_SIZE equ 4096
+```
+
+The stack pointer was initialised before calling the C entry function:
+
+```asm
+mov esp, kernel_stack + KERNEL_STACK_SIZE
+call kmain
+```
+
+The `extern kmain` declaration tells NASM that the `kmain` function is defined elsewhere.
+
+The `call` instruction transfers execution to the C function.
+
+### 4.3 C Functions
+
+The file `source/kmain.c` contains the C implementation.
+
+Three functions have been created:
+
+**1. sum_of_three**
+
+Adds three integer arguments and returns their sum.
+
+```c
+int sum_of_three(int arg1, int arg2, int arg3)
+{
+    return arg1 + arg2 + arg3;
+}
+```
+
+**2. multiply_two**
+
+Multiplies two integer arguments.
+
+```c
+int multiply_two(int num1, int num2)
+{
+    return num1 * num2;
+}
+```
+
+**3. larger_of_two**
+
+Compares two integers and returns the larger value.
+
+```c
+int larger_of_two(int num1, int num2)
+{
+    if (num1 > num2)
+    {
+        return num1;
+    }
+
+    return num2;
+}
+```
+
+### 4.4 Testing Variables
+
+Three global volatile variables have been declared to store the results:
+
+```c
+volatile int sum_result;
+volatile int multiply_result;
+volatile int larger_result;
+```
+
+The `kmain` function calls each function and stores its result.
+
+The expected results for the current test inputs are:
+
+| Function | Inputs | Expected result |
+|---|---|---:|
+| `sum_of_three` | 1, 2, 3 | 6 |
+| `multiply_two` | 4, 5 | 20 |
+| `larger_of_two` | 7, 9 | 9 |
+
+**Testing status:** he kernel was successfully built and executed in QEMU. GDB was used to verify that the three functions produced the expected results: 6, 20 and 9.
+
+### 4.5 Screenshot Evidence
+
+**Figure 3 – Assembly stack setup and call to kmain**
+
+[INSERT SCREENSHOT HERE]
+
+**Figure 4 – C functions implemented in kmain.c**
+
+[INSERT SCREENSHOT HERE]
+
+**Figure 5 – Successful compilation and testing of Task 2**
+
+[INSERT SCREENSHOT HERE]
+
+---
+
+## 5. Task 3 – Framebuffer Driver
+
+### 5.1 Objective
+
+Develop a framebuffer driver that allows the operating system to display text.
+
+### 5.2 Implementation
+
+To be completed.
+
+### 5.3 Testing
+
+To be completed.
+
+### 5.4 Screenshot Evidence
+
+**Figure 6 – Framebuffer driver implementation**
+
+[INSERT SCREENSHOT HERE]
+
+**Figure 7 – Kernel displaying text in QEMU**
+
+[INSERT SCREENSHOT HERE]
+
+---
+
+## 6. Build System
+
+A Makefile has been created to automate the assembly, C compilation, linking and ISO creation process.
+
+The build system currently includes rules for:
+
+- Assembling the bootloader.
+- Compiling the C kernel.
+- Linking the object files into the kernel ELF.
+- Copying the kernel into the GRUB ISO directory.
+- Generating the bootable ISO.
+- Running the operating system in QEMU.
+- Cleaning generated build files.
+
+The build process will be verified as Task 2 progresses.
+
+---
+
+## 7. References
+
+- *The Little Book of OS Development*, Chapters 1–4.
+- UWE Operating Systems – Worksheet 2 Part 1.
