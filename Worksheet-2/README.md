@@ -127,7 +127,7 @@ This confirmed that the kernel successfully executed the assembly instruction.
 
 **Figure 2 – CPU register showing EAX = CAFEBABE**
 
-[INSERT SCREENSHOT HERE]
+<img width="834" height="175" alt="Screenshot 2026-12-04 at 16 40 29" src="https://github.com/user-attachments/assets/00be6382-408e-49e8-891d-4ed3857fa31c" />
 
 ---
 
