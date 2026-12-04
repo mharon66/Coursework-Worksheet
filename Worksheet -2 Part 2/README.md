@@ -220,11 +220,7 @@ The following functionality was tested during development:
 
 The tests demonstrate keyboard input handling, input buffering and command execution.
 
-## 7. Screenshots and Evidence
-
-Screenshots should be added to a `screenshots/` directory to provide visual evidence of the implementation.
-
-Suggested evidence:
+## 7. Screenshots and Evidence:
 – successful kernel boot and terminal prompt.
 
 <img width="1470" height="956" alt="Terminal Startup" src="https://github.com/user-attachments/assets/1c4f1ff4-5db2-4ae2-bc3f-61dbc52dd5d0" />
@@ -237,8 +233,6 @@ Suggested evidence:
 
 – handling of an unsupported command.
   <img width="1470" height="956" alt="Unkown" src="https://github.com/user-attachments/assets/7fe151b0-38b1-4d00-9467-82606f42cccf" />
-
-- `build_success.png` – successful compilation and ISO generation.
 
 ## 8. Conclusion
 
