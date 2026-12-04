@@ -226,7 +226,8 @@ Screenshots should be added to a `screenshots/` directory to provide visual evid
 
 Suggested evidence:
 
-- `terminal_startup.png` – successful kernel boot and terminal prompt.
+- `<img width="1470" height="956" alt="Terminal Startup" src="https://github.com/user-attachments/assets/e24b23b0-2db2-480a-83a2-182b4fcf326a" />
+` – successful kernel boot and terminal prompt.
 - `keyboard_backspace.png` – keyboard input and Backspace handling.
 - `terminal_commands.png` – help, echo and version commands.
 - `unknown_command.png` – handling of an unsupported command.
