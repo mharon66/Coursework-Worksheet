@@ -228,9 +228,14 @@ Suggested evidence:
 
 - `<img width="1470" height="956" alt="Terminal Startup" src="https://github.com/user-attachments/assets/e24b23b0-2db2-480a-83a2-182b4fcf326a" />
 ` – successful kernel boot and terminal prompt.
-- `keyboard_backspace.png` – keyboard input and Backspace handling.
-- `terminal_commands.png` – help, echo and version commands.
-- `unknown_command.png` – handling of an unsupported command.
+- `<img width="1470" height="956" alt="Backspace" src="https://github.com/user-attachments/assets/b016fc85-153b-406d-b7f1-31459cf23cbf" />
+` – keyboard input and Backspace handling.
+- <img width="1470" height="956" alt="Terminal" src="https://github.com/user-attachments/assets/64654827-7003-4957-8906-bb29a54c338f" />
+` – help, echo and version commands.
+<img width="1470" height="956" alt="Terminal Startup" src="https://github.com/user-attachments/assets/d8017ac4-249d-4ec2-a14a-537ef668b9cd" />
+ – handling of an unsupported command.
+  <img width="1470" height="956" alt="Unkown" src="https://github.com/user-attachments/assets/7fe151b0-38b1-4d00-9467-82606f42cccf" />
+
 - `build_success.png` – successful compilation and ISO generation.
 
 ## 8. Conclusion
