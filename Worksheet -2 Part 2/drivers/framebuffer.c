@@ -1,3 +1,4 @@
+
 #include "framebuffer.h"
 #include "io.h"
 
@@ -57,7 +58,7 @@ void fb_clear(void)
     fb_update_cursor();
 }
 
-static void fb_newline(void)
+void fb_newline(void)
 {
     cursor_position = ((cursor_position / FB_WIDTH) + 1) * FB_WIDTH;
 
@@ -67,25 +68,40 @@ static void fb_newline(void)
     fb_update_cursor();
 }
 
+void fb_backspace(void)
+{
+    if (cursor_position > 0)
+    {
+        cursor_position--;
+
+        fb_write_cell(cursor_position, ' ', foreground, background);
+        fb_update_cursor();
+    }
+}
+
+void fb_write_char(char c)
+{
+    if (c == '\n')
+    {
+        fb_newline();
+    }
+    else
+    {
+        fb_write_cell(cursor_position, c, foreground, background);
+        cursor_position++;
+
+        if (cursor_position >= FB_WIDTH * FB_HEIGHT)
+            cursor_position = 0;
+
+        fb_update_cursor();
+    }
+}
+
 void fb_write(char *str)
 {
     while (*str)
     {
-        if (*str == '\n')
-        {
-            fb_newline();
-        }
-        else
-        {
-            fb_write_cell(cursor_position, *str, foreground, background);
-            cursor_position++;
-
-            if (cursor_position >= FB_WIDTH * FB_HEIGHT)
-                cursor_position = 0;
-
-            fb_update_cursor();
-        }
-
+        fb_write_char(*str);
         str++;
     }
 }
@@ -115,3 +131,4 @@ void fb_write_dec(unsigned int number)
         fb_write(digit);
     }
 }
+

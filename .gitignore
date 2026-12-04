@@ -1,0 +1,11 @@
+# Compiled object files
+*.o
+
+# Generated kernel files
+*.elf
+
+# Generated bootable image
+os.iso
+
+# Log files
+logQ.txt
